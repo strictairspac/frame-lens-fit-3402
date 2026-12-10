@@ -15,10 +15,11 @@
 | POST | /v1/ingest | 一个或多个具备 id 和单调 sequence 的 events |
 | POST | /v1/stage | policy 对象 |
 | POST | /v1/publish | revision、expected_generation、可选校验字段 |
-| POST | /v1/rollback | expected_generation、target_generation |
+| POST | /v1/rollback | expected_generation、target_generation；回执含生效目录与冻结单去向 |
 | POST | /v1/operate | command、payload、expected_generation |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
 
 变更请求需指定 Idempotency-Key。同账号使用相同键重放内容会读回原结果。换内容须换键。
 输入错误、未授权、版本冲突分别返回 400、401/403、409。错误响应带 error 和 message。
+回滚回执字段：target_generation、effective_generation、catalog（generation、revision、checksum、members、member_count、removed）和 holds（kept、cancelled、settled 及计数）。

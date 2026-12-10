@@ -54,7 +54,12 @@
         "tests/test_deltas.py::DeltaTests.test_draft_ahead_is_reset_after_publish",
         "tests/test_deltas.py::DeltaTests.test_bad_cursor_and_limit_fail_structurally",
         "tests/test_deltas.py::DeltaTests.test_viewer_cannot_read_draft_metadata",
-        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target"
+        "tests/test_deltas.py::DeltaTests.test_rollback_requires_explicit_existing_target",
+        "tests/test_releases.py::ReleaseTests.test_rollback_keeps_serviceable_holds_that_were_opened_after_the_target",
+        "tests/test_releases.py::ReleaseTests.test_rollback_cancels_dropped_holds_once_and_returns_the_units",
+        "tests/test_releases.py::ReleaseTests.test_rollback_leaves_the_live_input_equal_to_the_target_scope",
+        "tests/test_releases.py::ReleaseTests.test_six_thousand_holds_settle_within_two_seconds",
+        "tests/test_releases.py::ReleaseTests.test_two_cabinets_rolling_back_at_once_settle_once_and_query_within_two_seconds"
       ]
     },
     {
@@ -156,6 +161,10 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "回滚丢失目标范围外的冻结单导致占货量归还或重复退料",
+      "test": "tests/test_releases.py::ReleaseTests.test_rollback_cancels_dropped_holds_once_and_returns_the_units"
     }
   ]
 }

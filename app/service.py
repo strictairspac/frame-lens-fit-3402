@@ -92,8 +92,9 @@ class CatalogService:
                     current = releases.require_generation(db, body.get("expected_generation"))
                     if current is None:
                         raise BusinessError("No publication to roll back")
-                    output = releases.publish(db, current["revision"], current["generation"], actor.name,
-                                              "rollback", integer(body.get("target_generation"), "target_generation", 1))
+                    output = releases.rollback(db, current["revision"], current["generation"],
+                                               actor.name,
+                                               integer(body.get("target_generation"), "target_generation", 1))
                 elif action == "operate":
                     output = operate(db, actor, body.get("command"), body.get("payload", {}),
                                      body.get("expected_generation"))
